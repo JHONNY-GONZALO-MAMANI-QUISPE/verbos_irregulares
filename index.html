@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verbos Irregulares - Aprendizaje Interactivo</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --warning: #f8961e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab-button {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .verb-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .verb-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .verb-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .verb-base {
+            font-weight: bold;
+        }
+        
+        .verb-past {
+            color: var(--secondary);
+        }
+        
+        .progress-section {
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .exercise {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+        }
+        
+        .exercise h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        button {
+            padding: 10px 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+        
+        button:hover {
+            background-color: var(--secondary);
+        }
+        
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .quiz-option {
+            margin: 10px 0;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .memory-techniques {
+            margin-top: 20px;
+        }
+        
+        .technique {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .code-block {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Verbos Irregulares en Inglés</h1>
+            <p class="subtitle">Aprende y practica con nuestra aplicación interactiva</p>
+        </header>
+        
+        <div class="app-container">
+            <div class="sidebar">
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="switchTab('list-tab')">Lista de Verbos</button>
+                    <button class="tab-button" onclick="switchTab('progress-tab')">Mi Progreso</button>
+                </div>
+                
+                <div id="list-tab" class="tab-content active">
+                    <h3>Lista Completa de Verbos</h3>
+                    <div class="verb-list" id="verb-list">
+                        <!-- Los verbos se cargarán aquí con JavaScript -->
+                    </div>
+                    
+                    <div class="memory-techniques">
+                        <h3>Técnicas de Memoria</h3>
+                        <div class="technique">
+                            <strong>Agrupación por Patrones</strong>
+                            <p>Agrupa verbos con cambios similares para memorizarlos más fácilmente.</p>
+                        </div>
+                        <div class="technique">
+                            <strong>Crear Historias</strong>
+                            <p>Inventa historias cortas usando los verbos en contexto.</p>
+                        </div>
+                        <div class="technique">
+                            <strong>Analogías de Programación</strong>
+                            <p>Relaciona los verbos con conceptos de programación que ya conoces.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="progress-tab" class="tab-content">
+                    <h3>Mi Progreso de Aprendizaje</h3>
+                    <div class="progress-section">
+                        <p>Verbos dominados: <span id="mastered-count">0</span>/35</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="correct-answers">0</div>
+                            <div>Correctas</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="incorrect-answers">0</div>
+                            <div>Incorrectas</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="accuracy">0%</div>
+                            <div>Precisión</div>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight">
+                        <h4>💡 Consejo del Día</h4>
+                        <p id="daily-tip">Practica al menos 10 minutos al día para mejorar tu memoria a largo plazo.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="switchPracticeTab('exercise1')">Completar Tabla</button>
+                    <button class="tab-button" onclick="switchPracticeTab('exercise2')">Crear Oraciones</button>
+                    <button class="tab-button" onclick="switchPracticeTab('exercise3')">Quiz Rápido</button>
+                    <button class="tab-button" onclick="switchPracticeTab('exercise4')">Reto Final</button>
+                </div>
+                
+                <!-- Ejercicio 1: Completar Tabla -->
+                <div id="exercise1" class="tab-content active">
+                    <div class="exercise">
+                        <h3>Completa la Forma Pasada</h3>
+                        <p>Escribe la forma correcta del pasado simple para cada verbo:</p>
+                        
+                        <div id="table-exercise">
+                            <!-- Las preguntas se generarán con JavaScript -->
+                        </div>
+                        
+                        <button onclick="checkTableAnswers()">Verificar Respuestas</button>
+                        <div id="table-results"></div>
+                    </div>
+                </div>
+                
+                <!-- Ejercicio 2: Crear Oraciones -->
+                <div id="exercise2" class="tab-content">
+                    <div class="exercise">
+                        <h3>Crea Oraciones en Pasado</h3>
+                        <p>Escribe una oración usando la forma pasada del verbo indicado:</p>
+                        
+                        <div id="sentence-exercise">
+                            <!-- Las preguntas se generarán con JavaScript -->
+                        </div>
+                        
+                        <button onclick="checkSentenceAnswers()">Verificar Oraciones</button>
+                        <div id="sentence-results"></div>
+                    </div>
+                </div>
+                
+                <!-- Ejercicio 3: Quiz Rápido -->
+                <div id="exercise3" class="tab-content">
+                    <div class="exercise">
+                        <h3>Quiz de Selección Múltiple</h3>
+                        <p>Selecciona la forma correcta del pasado simple para cada verbo:</p>
+                        
+                        <div id="quiz-exercise">
+                            <!-- Las preguntas se generarán con JavaScript -->
+                        </div>
+                        
+                        <button onclick="checkQuizAnswers()">Verificar Quiz</button>
+                        <div id="quiz-results"></div>
+                    </div>
+                </div>
+                
+                <!-- Ejercicio 4: Reto Final -->
+                <div id="exercise4" class="tab-content">
+                    <div class="exercise">
+                        <h3>Reto del Programador</h3>
+                        <p>Escribe los verbos irregulares en formato JSON como si fueran un objeto de JavaScript:</p>
+                        
+                        <div class="code-block">
+                            // Formato esperado:<br>
+                            {<br>
+                            &nbsp;&nbsp;"be": "was/were",<br>
+                            &nbsp;&nbsp;"go": "went",<br>
+                            &nbsp;&nbsp;// ... continúa con los demás verbos<br>
+                            }
+                        </div>
+                        
+                        <textarea id="json-challenge" rows="12" cols="50" placeholder='Escribe tu JSON aquí...'></textarea>
+                        <br>
+                        <button onclick="validateJSON()">Validar mi JSON</button>
+                        <div id="json-results"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de verbos irregulares
+        const irregularVerbs = [
+            { base: "be", past: "was/were" },
+            { base: "break", past: "broke" },
+            { base: "bring", past: "brought" },
+            { base: "buy", past: "bought" },
+            { base: "choose", past: "chose" },
+            { base: "come", past: "came" },
+            { base: "cut", past: "cut" },
+            { base: "do", past: "did" },
+            { base: "draw", past: "drew" },
+            { base: "drink", past: "drank" },
+            { base: "drive", past: "drove" },
+            { base: "eat", past: "ate" },
+            { base: "fall", past: "fell" },
+            { base: "feel", past: "felt" },
+            { base: "find", past: "found" },
+            { base: "get", past: "got" },
+            { base: "give", past: "gave" },
+            { base: "go", past: "went" },
+            { base: "grow", past: "grew" },
+            { base: "hang out", past: "hung out" },
+            { base: "have", past: "had" },
+            { base: "hear", past: "heard" },
+            { base: "hurt", past: "hurt" },
+            { base: "lie", past: "lay" },
+            { base: "make", past: "made" },
+            { base: "meet", past: "met" },
+            { base: "put", past: "put" },
+            { base: "read", past: "read" },
+            { base: "ride", past: "rode" },
+            { base: "say", past: "said" },
+            { base: "see", past: "saw" },
+            { base: "sing", past: "sang" },
+            { base: "sit", past: "sat" },
+            { base: "sleep", past: "slept" },
+            { base: "stand", past: "stood" },
+            { base: "swim", past: "swam" },
+            { base: "take", past: "took" },
+            { base: "teach", past: "taught" },
+            { base: "tell", past: "told" },
+            { base: "think", past: "thought" },
+            { base: "throw", past: "threw" },
+            { base: "wear", past: "wore" },
+            { base: "write", past: "wrote" }
+        ];
+
+        // Variables para el progreso del usuario
+        let userProgress = {
+            mastered: [],
+            correctAnswers: 0,
+            incorrectAnswers: 0
+        };
+
+        // Cargar progreso desde localStorage si existe
+        if (localStorage.getItem('verbProgress')) {
+            userProgress = JSON.parse(localStorage.getItem('verbProgress'));
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVerbList();
+            generateTableExercise();
+            generateSentenceExercise();
+            generateQuiz();
+            updateProgress();
+        });
+
+        // Cambiar entre pestañas principales
+        function switchTab(tabId) {
+            // Ocultar todas las pestañas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Quitar activo de todos los botones
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Mostrar la pestaña seleccionada
+            document.getElementById(tabId).classList.add('active');
+            
+            // Activar el botón correspondiente
+            event.target.classList.add('active');
+        }
+
+        // Cambiar entre ejercicios de práctica
+        function switchPracticeTab(tabId) {
+            // Ocultar todos los ejercicios
+            document.querySelectorAll('#exercise1, #exercise2, #exercise3, #exercise4').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Quitar activo de todos los botones
+            document.querySelectorAll('.main-content .tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Mostrar el ejercicio seleccionado
+            document.getElementById(tabId).classList.add('active');
+            
+            // Activar el botón correspondiente
+            event.target.classList.add('active');
+        }
+
+        // Cargar la lista de verbos
+        function loadVerbList() {
+            const verbList = document.getElementById('verb-list');
+            verbList.innerHTML = '';
+            
+            irregularVerbs.forEach(verb => {
+                const verbItem = document.createElement('div');
+                verbItem.className = 'verb-item';
+                
+                const isMastered = userProgress.mastered.includes(verb.base);
+                if (isMastered) {
+                    verbItem.style.backgroundColor = '#e8f5e8';
+                }
+                
+                verbItem.innerHTML = `
+                    <span class="verb-base">${verb.base}</span>
+                    <span class="verb-past">${verb.past}</span>
+                    ${isMastered ? '✅' : ''}
+                `;
+                
+                verbList.appendChild(verbItem);
+            });
+        }
+
+        // Generar ejercicio de completar tabla
+        function generateTableExercise() {
+            const exercise = document.getElementById('table-exercise');
+            exercise.innerHTML = '';
+            
+            // Seleccionar 10 verbos aleatorios
+            const randomVerbs = getRandomVerbs(10);
+            
+            randomVerbs.forEach((verb, index) => {
+                const question = document.createElement('div');
+                question.className = 'quiz-option';
+                question.innerHTML = `
+                    <p><strong>${verb.base}</strong> → <input type="text" id="table-answer-${index}" placeholder="pasado"></p>
+                `;
+                exercise.appendChild(question);
+            });
+        }
+
+        // Verificar respuestas del ejercicio de tabla
+        function checkTableAnswers() {
+            const results = document.getElementById('table-results');
+            results.innerHTML = '';
+            
+            // Seleccionar los mismos verbos que se mostraron (basado en el HTML generado)
+            const questions = document.querySelectorAll('#table-exercise .quiz-option');
+            let correctCount = 0;
+            
+            questions.forEach((question, index) => {
+                const input = document.getElementById(`table-answer-${index}`);
+                const userAnswer = input.value.trim().toLowerCase();
+                
+                // Obtener el verbo base del texto del párrafo
+                const verbBase = question.querySelector('strong').textContent;
+                const correctVerb = irregularVerbs.find(v => v.base === verbBase);
+                
+                if (correctVerb && userAnswer === correctVerb.past.toLowerCase()) {
+                    correctCount++;
+                    markVerbAsMastered(correctVerb.base);
+                    results.innerHTML += `<div class="result correct">✅ ${verbBase} → ${correctVerb.past} - Correcto!</div>`;
+                } else {
+                    results.innerHTML += `<div class="result incorrect">❌ ${verbBase} → ${userAnswer || '(vacío)'} - Debería ser: ${correctVerb.past}</div>`;
+                }
+            });
+            
+            updateStats(correctCount, questions.length - correctCount);
+            updateProgress();
+            loadVerbList(); // Actualizar la lista para mostrar verbos dominados
+        }
+
+        // Generar ejercicio de crear oraciones
+        function generateSentenceExercise() {
+            const exercise = document.getElementById('sentence-exercise');
+            exercise.innerHTML = '';
+            
+            // Seleccionar 5 verbos aleatorios
+            const randomVerbs = getRandomVerbs(5);
+            
+            randomVerbs.forEach((verb, index) => {
+                const question = document.createElement('div');
+                question.className = 'quiz-option';
+                question.innerHTML = `
+                    <p><strong>${verb.base}</strong> (pasado: ${verb.past})</p>
+                    <input type="text" id="sentence-answer-${index}" placeholder="Escribe una oración en pasado..." style="width: 100%;">
+                `;
+                exercise.appendChild(question);
+            });
+        }
+
+        // Verificar oraciones (solo verifica si se usó el verbo en pasado)
+        function checkSentenceAnswers() {
+            const results = document.getElementById('sentence-results');
+            results.innerHTML = '';
+            
+            const questions = document.querySelectorAll('#sentence-exercise .quiz-option');
+            let correctCount = 0;
+            
+            questions.forEach((question, index) => {
+                const input = document.getElementById(`sentence-answer-${index}`);
+                const userAnswer = input.value.trim().toLowerCase();
+                
+                // Obtener el verbo base y su forma pasada
+                const verbBase = question.querySelector('strong').textContent;
+                const correctVerb = irregularVerbs.find(v => v.base === verbBase);
+                
+                // Verificar si la oración contiene la forma pasada del verbo
+                if (correctVerb && userAnswer.includes(correctVerb.past.toLowerCase())) {
+                    correctCount++;
+                    markVerbAsMastered(correctVerb.base);
+                    results.innerHTML += `<div class="result correct">✅ Oración correcta: "${userAnswer}"</div>`;
+                } else if (userAnswer === '') {
+                    results.innerHTML += `<div class="result incorrect">❌ No escribiste una oración</div>`;
+                } else {
+                    results.innerHTML += `<div class="result incorrect">❌ Tu oración: "${userAnswer}" - Deberías usar "${correctVerb.past}"</div>`;
+                }
+            });
+            
+            updateStats(correctCount, questions.length - correctCount);
+            updateProgress();
+            loadVerbList();
+        }
+
+        // Generar quiz de selección múltiple
+        function generateQuiz() {
+            const exercise = document.getElementById('quiz-exercise');
+            exercise.innerHTML = '';
+            
+            // Seleccionar 8 verbos aleatorios
+            const randomVerbs = getRandomVerbs(8);
+            
+            randomVerbs.forEach((verb, index) => {
+                // Generar opciones incorrectas
+                const wrongOptions = generateWrongOptions(verb.past, 3);
+                const allOptions = [verb.past, ...wrongOptions];
+                
+                // Mezclar las opciones
+                shuffleArray(allOptions);
+                
+                const question = document.createElement('div');
+                question.className = 'quiz-option';
+                question.innerHTML = `
+                    <p><strong>${index + 1}. ${verb.base}</strong></p>
+                    ${allOptions.map(option => `
+                        <div>
+                            <input type="radio" id="quiz-${index}-${option}" name="quiz-${index}" value="${option}">
+                            <label for="quiz-${index}-${option}">${option}</label>
+                        </div>
+                    `).join('')}
+                `;
+                exercise.appendChild(question);
+            });
+        }
+
+        // Verificar respuestas del quiz
+        function checkQuizAnswers() {
+            const results = document.getElementById('quiz-results');
+            results.innerHTML = '';
+            
+            const questions = document.querySelectorAll('#quiz-exercise .quiz-option');
+            let correctCount = 0;
+            
+            questions.forEach((question, index) => {
+                // Obtener el verbo base de la pregunta
+                const verbBase = question.querySelector('strong').textContent.replace(`${index + 1}. `, '');
+                const correctVerb = irregularVerbs.find(v => v.base === verbBase);
+                
+                // Encontrar la opción seleccionada
+                const selectedOption = document.querySelector(`input[name="quiz-${index}"]:checked`);
+                
+                if (selectedOption && selectedOption.value === correctVerb.past) {
+                    correctCount++;
+                    markVerbAsMastered(correctVerb.base);
+                    results.innerHTML += `<div class="result correct">✅ ${verbBase} → ${correctVerb.past} - Correcto!</div>`;
+                } else {
+                    const userAnswer = selectedOption ? selectedOption.value : 'No respondida';
+                    results.innerHTML += `<div class="result incorrect">❌ ${verbBase} → ${userAnswer} - Correcto: ${correctVerb.past}</div>`;
+                }
+            });
+            
+            updateStats(correctCount, questions.length - correctCount);
+            updateProgress();
+            loadVerbList();
+        }
+
+        // Validar el JSON del reto final
+        function validateJSON() {
+            const jsonInput = document.getElementById('json-challenge').value;
+            const results = document.getElementById('json-results');
+            
+            try {
+                const userVerbs = JSON.parse(jsonInput);
+                let correctCount = 0;
+                let totalChecked = 0;
+                results.innerHTML = '';
+                
+                // Verificar cada verbo
+                for (const base in userVerbs) {
+                    if (totalChecked >= 10) break; // Limitar a 10 verbos para no ser demasiado largo
+                    
+                    const correctVerb = irregularVerbs.find(v => v.base === base);
+                    if (correctVerb && userVerbs[base].toLowerCase() === correctVerb.past.toLowerCase()) {
+                        correctCount++;
+                        markVerbAsMastered(base);
+                        results.innerHTML += `<div class="result correct">✅ ${base}: "${userVerbs[base]}" - Correcto!</div>`;
+                    } else if (correctVerb) {
+                        results.innerHTML += `<div class="result incorrect">❌ ${base}: "${userVerbs[base]}" - Debería ser: "${correctVerb.past}"</div>`;
+                    }
+                    totalChecked++;
+                }
+                
+                if (correctCount > 0) {
+                    results.innerHTML += `<div class="result correct" style="margin-top: 10px;"><strong>${correctCount} de ${totalChecked} verbos correctos</strong></div>`;
+                }
+                
+                updateStats(correctCount, totalChecked - correctCount);
+                updateProgress();
+                loadVerbList();
+                
+            } catch (error) {
+                results.innerHTML = `<div class="result incorrect">❌ Error en el formato JSON: ${error.message}</div>`;
+            }
+        }
+
+        // Funciones auxiliares
+        function getRandomVerbs(count) {
+            const shuffled = [...irregularVerbs].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        function generateWrongOptions(correctAnswer, count) {
+            const wrongOptions = [];
+            const allPastForms = irregularVerbs.map(v => v.past).filter(p => p !== correctAnswer);
+            
+            // Mezclar y tomar 'count' opciones incorrectas
+            const shuffled = [...allPastForms].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function markVerbAsMastered(verbBase) {
+            if (!userProgress.mastered.includes(verbBase)) {
+                userProgress.mastered.push(verbBase);
+                saveProgress();
+            }
+        }
+
+        function updateStats(correct, incorrect) {
+            userProgress.correctAnswers += correct;
+            userProgress.incorrectAnswers += incorrect;
+            saveProgress();
+            
+            document.getElementById('correct-answers').textContent = userProgress.correctAnswers;
+            document.getElementById('incorrect-answers').textContent = userProgress.incorrectAnswers;
+            
+            const total = userProgress.correctAnswers + userProgress.incorrectAnswers;
+            const accuracy = total > 0 ? Math.round((userProgress.correctAnswers / total) * 100) : 0;
+            document.getElementById('accuracy').textContent = `${accuracy}%`;
+        }
+
+        function updateProgress() {
+            const masteredCount = userProgress.mastered.length;
+            const totalVerbs = irregularVerbs.length;
+            const percentage = Math.round((masteredCount / totalVerbs) * 100);
+            
+            document.getElementById('mastered-count').textContent = masteredCount;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+            
+            // Actualizar consejo del día basado en el progreso
+            const tipElement = document.getElementById('daily-tip');
+            if (percentage < 25) {
+                tipElement.textContent = "Enfócate en los verbos más comunes como 'be', 'have', 'do', 'go' y 'see'.";
+            } else if (percentage < 50) {
+                tipElement.textContent = "Agrupa verbos con patrones similares para memorizarlos más fácilmente.";
+            } else if (percentage < 75) {
+                tipElement.textContent = "Intenta usar los verbos en conversaciones o escribe pequeñas historias.";
+            } else {
+                tipElement.textContent = "¡Excelente progreso! Sigue practicando para mantener tu conocimiento.";
+            }
+        }
+
+        function saveProgress() {
+            localStorage.setItem('verbProgress', JSON.stringify(userProgress));
+        }
+    </script>
+</body>
+</html>
